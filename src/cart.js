@@ -25,3 +25,11 @@ export function totalCents(cart, products) {
 export function formatCents(c) {
   return `$${(c / 100).toFixed(2)}`;
 }
+
+export function isEmpty(cart) {
+  return countItems(cart) === 0;
+}
+
+export function clearCart() {
+  return {};
+}
