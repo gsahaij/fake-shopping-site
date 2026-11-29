@@ -15,3 +15,5 @@ A tiny static storefront (no build step) for experimenting.
 - `test/` – unit tests
 
 Run: `npm start` then open http://localhost:8000. Test: `npm test`.
+
+CI: `.github/workflows/test.yml` runs `npm test` on Node 20 and 22 for every pull request and push to `main`.
