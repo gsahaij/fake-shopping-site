@@ -4,6 +4,7 @@ import { visibleProducts } from "./search.js";
 import { shippingCents, remainingForFreeShipping, freeShippingProgress } from "./shipping.js";
 import { loadCart, saveCart } from "./storage.js";
 import { cartLines, clearItem, lineLabel } from "./lines.js";
+import { nextPanelState, actionForKey } from "./panel.js";
 import { addItem, removeItem, countItems, totalCents, formatCents } from "./cart.js";
 
 let cart = loadCart(window.localStorage, products);
@@ -11,6 +12,16 @@ let promo = "";
 let query = "";
 let sortMode = "default";
 const $ = (id) => document.getElementById(id);
+function setPanel(action) {
+  const open = nextPanelState(!$("cart").hidden, action);
+  $("cart").hidden = !open;
+  $("cart-toggle").setAttribute("aria-expanded", String(open));
+}
+document.addEventListener("keydown", (e) => {
+  const action = actionForKey(e.key, !$("cart").hidden);
+  if (action) { setPanel(action); $("cart-toggle").focus(); }
+});
+
 
 function render() {
   saveCart(window.localStorage, cart);
@@ -45,7 +56,7 @@ document.addEventListener("click", (e) => {
   if (t.dataset.add) cart = addItem(cart, t.dataset.add);
   else if (t.dataset.clear) cart = clearItem(cart, t.dataset.clear);
   else if (t.dataset.remove) cart = removeItem(cart, t.dataset.remove);
-  else if (t.id === "cart-toggle") $("cart").hidden = !$("cart").hidden;
+  else if (t.id === "cart-toggle") setPanel("toggle");
   else return;
   render();
 });
