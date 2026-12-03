@@ -10,7 +10,7 @@ A tiny static storefront (no build step) for experimenting.
 - `src/storage.js` – cart persistence in localStorage (survives reloads)
 - `src/shipping.js` – flat-rate shipping, free over $35, with progress helper
 - `src/lines.js` – cart line items with per-line totals, plus remove-all helper
-- `src/styles.css` – basic styling
+- `src/styles.css` – basic styling, with a dark theme that follows your system setting
 - `src/app.js` – DOM rendering
 - `test/` – unit tests
 
