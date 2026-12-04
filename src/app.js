@@ -5,12 +5,14 @@ import { shippingCents, remainingForFreeShipping, freeShippingProgress } from ".
 import { loadCart, saveCart } from "./storage.js";
 import { cartLines, clearItem, lineLabel } from "./lines.js";
 import { addItem, removeItem, countItems, totalCents, formatCents } from "./cart.js";
+import { addedMessage, createToast } from "./toast.js";
 
 let cart = loadCart(window.localStorage, products);
 let promo = "";
 let query = "";
 let sortMode = "default";
 const $ = (id) => document.getElementById(id);
+const showToast = createToast($("toast"));
 
 function render() {
   saveCart(window.localStorage, cart);
@@ -42,7 +44,10 @@ renderProducts();
 
 document.addEventListener("click", (e) => {
   const t = e.target;
-  if (t.dataset.add) cart = addItem(cart, t.dataset.add);
+  if (t.dataset.add) {
+    cart = addItem(cart, t.dataset.add);
+    showToast(addedMessage(cart, t.dataset.add, products));
+  }
   else if (t.dataset.clear) cart = clearItem(cart, t.dataset.clear);
   else if (t.dataset.remove) cart = removeItem(cart, t.dataset.remove);
   else if (t.id === "cart-toggle") $("cart").hidden = !$("cart").hidden;
