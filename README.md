@@ -7,7 +7,7 @@ A tiny static storefront (no build step) for experimenting.
 - `src/cart.js` – pure cart logic (add/remove/total)
 - `src/promo.js` – promo codes (try `DUCK10`, `FIVEOFF`)
 - `src/search.js` – product search and sorting
-- `src/storage.js` – cart persistence in localStorage (survives reloads)
+- `src/storage.js` – cart persistence in localStorage (survives reloads and stays in sync across open tabs)
 - `src/shipping.js` – flat-rate shipping, free over $35, with progress helper
 - `src/lines.js` – cart line items with per-line totals, plus remove-all helper
 - `src/styles.css` – basic styling
