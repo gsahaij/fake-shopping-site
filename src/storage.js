@@ -27,3 +27,11 @@ export function saveCart(storage, cart) {
     // Storage may be full or disabled; the cart still works in memory.
   }
 }
+
+// Call onChange with the stored cart whenever another tab changes it.
+// `target` is the window; a null key means the other tab cleared all storage.
+export function watchCart(target, storage, products, onChange) {
+  target.addEventListener("storage", (e) => {
+    if (e.key === KEY || e.key === null) onChange(loadCart(storage, products));
+  });
+}

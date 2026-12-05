@@ -2,7 +2,7 @@ import { products } from "./products.js";
 import { discountCents } from "./promo.js";
 import { visibleProducts } from "./search.js";
 import { shippingCents, remainingForFreeShipping, freeShippingProgress } from "./shipping.js";
-import { loadCart, saveCart } from "./storage.js";
+import { loadCart, saveCart, watchCart } from "./storage.js";
 import { cartLines, clearItem, lineLabel } from "./lines.js";
 import { addItem, removeItem, countItems, totalCents, formatCents } from "./cart.js";
 
@@ -13,7 +13,6 @@ let sortMode = "default";
 const $ = (id) => document.getElementById(id);
 
 function render() {
-  saveCart(window.localStorage, cart);
   $("cart-count").textContent = countItems(cart);
   const sub = totalCents(cart, products);
   const disc = discountCents(promo, sub);
@@ -47,6 +46,8 @@ document.addEventListener("click", (e) => {
   else if (t.dataset.remove) cart = removeItem(cart, t.dataset.remove);
   else if (t.id === "cart-toggle") $("cart").hidden = !$("cart").hidden;
   else return;
+  // Only save real cart edits, so other clicks never overwrite stored data.
+  if (t.id !== "cart-toggle") saveCart(window.localStorage, cart);
   render();
 });
 $("promo-form").addEventListener("submit", (e) => {
@@ -55,4 +56,5 @@ $("promo-form").addEventListener("submit", (e) => {
   $("promo-msg").textContent = promo && discountCents(promo, 1e6) === 0 ? "Code not recognised" : "";
   render();
 });
+watchCart(window, window.localStorage, products, (next) => { cart = next; render(); });
 render();
