@@ -4,6 +4,7 @@ import { visibleProducts } from "./search.js";
 import { shippingCents, remainingForFreeShipping, freeShippingProgress } from "./shipping.js";
 import { loadCart, saveCart } from "./storage.js";
 import { cartLines, clearItem, lineLabel } from "./lines.js";
+import { captureCartFocus, restoreCartFocus } from "./focus.js";
 import { addItem, removeItem, countItems, totalCents, formatCents } from "./cart.js";
 
 let cart = loadCart(window.localStorage, products);
@@ -25,9 +26,12 @@ function render() {
   const left = remainingForFreeShipping(after);
   $("ship-msg").textContent = after === 0 ? "" : left ? `Add ${formatCents(left)} more for free shipping` : "You've unlocked free shipping!";
   $("ship-bar").value = freeShippingProgress(after);
-  $("cart-items").innerHTML = cartLines(cart, products)
+  const list = $("cart-items");
+  const focus = captureCartFocus(list, document.activeElement);
+  list.innerHTML = cartLines(cart, products)
     .map((l) => `<li>${lineLabel(l)} <button data-remove="${l.id}" aria-label="Remove one ${l.name}">−</button><button data-add="${l.id}" aria-label="Add one ${l.name}">+</button><button data-clear="${l.id}" aria-label="Remove all ${l.name}">✕</button></li>`)
     .join("");
+  restoreCartFocus(list, focus, $("cart-toggle"));
 }
 
 function renderProducts() {
