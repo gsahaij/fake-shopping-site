@@ -1,5 +1,5 @@
 import { products } from "./products.js";
-import { discountCents } from "./promo.js";
+import { discountCents, promoMessage } from "./promo.js";
 import { visibleProducts } from "./search.js";
 import { shippingCents, remainingForFreeShipping, freeShippingProgress } from "./shipping.js";
 import { loadCart, saveCart } from "./storage.js";
@@ -52,7 +52,7 @@ document.addEventListener("click", (e) => {
 $("promo-form").addEventListener("submit", (e) => {
   e.preventDefault();
   promo = $("promo-input").value;
-  $("promo-msg").textContent = promo && discountCents(promo, 1e6) === 0 ? "Code not recognised" : "";
+  $("promo-msg").textContent = promoMessage(promo);
   render();
 });
 render();
