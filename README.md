@@ -13,5 +13,6 @@ A tiny static storefront (no build step) for experimenting.
 - `src/styles.css` – basic styling
 - `src/app.js` – DOM rendering
 - `test/` – unit tests
+- `.gitignore`, `.editorconfig` – repo hygiene and consistent editor settings
 
 Run: `npm start` then open http://localhost:8000. Test: `npm test`.
