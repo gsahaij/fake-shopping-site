@@ -11,3 +11,8 @@ button { cursor: pointer; border: 0; border-radius: 4px; padding: .4rem .8rem; b
 .toolbar input { flex: 1; padding: .4rem; }
 .toolbar select { padding: .4rem; }
 #ship-bar { width: 100%; accent-color: #6c5ce7; }
+/* Keyboard navigation: visible focus rings and a skip link shown only when focused. */
+:focus-visible { outline: 3px solid #1f1760; outline-offset: 2px; }
+header :focus-visible { outline-color: #fff; }
+.skip-link { position: absolute; left: .5rem; top: -4rem; padding: .5rem .8rem; border-radius: 4px; background: #fff; color: #1f1760; }
+.skip-link:focus { top: .5rem; }
