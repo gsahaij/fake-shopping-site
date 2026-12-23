@@ -3,6 +3,7 @@
 A tiny static storefront (no build step) for experimenting.
 
 - `index.html` – page shell
+- `favicon.svg` – tab icon
 - `src/products.js` – product catalog
 - `src/cart.js` – pure cart logic (add/remove/total)
 - `src/promo.js` – promo codes (try `DUCK10`, `FIVEOFF`)
