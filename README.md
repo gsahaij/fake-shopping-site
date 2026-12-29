@@ -12,6 +12,6 @@ A tiny static storefront (no build step) for experimenting.
 - `src/lines.js` – cart line items with per-line totals, plus remove-all helper
 - `src/styles.css` – basic styling
 - `src/app.js` – DOM rendering
-- `test/` – unit tests
+- `test/` – unit tests (incl. `edge-cases.test.js` for boundary/no-mutation checks)
 
 Run: `npm start` then open http://localhost:8000. Test: `npm test`.
