@@ -1,4 +1,5 @@
 import { products } from "./products.js";
+import { escapeHtml } from "./escape.js";
 import { discountCents } from "./promo.js";
 import { visibleProducts } from "./search.js";
 import { shippingCents, remainingForFreeShipping, freeShippingProgress } from "./shipping.js";
@@ -26,14 +27,14 @@ function render() {
   $("ship-msg").textContent = after === 0 ? "" : left ? `Add ${formatCents(left)} more for free shipping` : "You've unlocked free shipping!";
   $("ship-bar").value = freeShippingProgress(after);
   $("cart-items").innerHTML = cartLines(cart, products)
-    .map((l) => `<li>${lineLabel(l)} <button data-remove="${l.id}" aria-label="Remove one ${l.name}">−</button><button data-add="${l.id}" aria-label="Add one ${l.name}">+</button><button data-clear="${l.id}" aria-label="Remove all ${l.name}">✕</button></li>`)
+    .map((l) => `<li>${escapeHtml(lineLabel(l))} <button data-remove="${l.id}" aria-label="Remove one ${escapeHtml(l.name)}">−</button><button data-add="${l.id}" aria-label="Add one ${escapeHtml(l.name)}">+</button><button data-clear="${l.id}" aria-label="Remove all ${escapeHtml(l.name)}">✕</button></li>`)
     .join("");
 }
 
 function renderProducts() {
   const list = visibleProducts(products, query, sortMode);
   $("products").innerHTML = list.length
-    ? list.map((p) => `<article><h3>${p.name}</h3><p>${formatCents(Math.round(p.price * 100))}</p><button data-add="${p.id}">Add to cart</button></article>`).join("")
+    ? list.map((p) => `<article><h3>${escapeHtml(p.name)}</h3><p>${formatCents(Math.round(p.price * 100))}</p><button data-add="${p.id}">Add to cart</button></article>`).join("")
     : "<p>No products match your search.</p>";
 }
 $("search").addEventListener("input", (e) => { query = e.target.value; renderProducts(); });
